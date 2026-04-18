@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planetary Aquifer Registry — Owen's Applied Thinking</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#fff;color:#1a1a1a;padding:16px}
+.hdr{padding:0 0 8px}
+.hdr h2{font-size:17px;font-weight:600;color:#1a1a1a}
+.hdr p{font-size:12px;color:#666;margin-top:3px}
+.callout{background:#f0f6ff;border-left:3px solid #2563eb;border-radius:0 6px 6px 0;padding:8px 12px;margin:10px 0;font-size:12px;color:#444;line-height:1.6}
+.callout strong{color:#1a1a1a}
+.controls{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.controls select,.controls input{font-size:12px;padding:4px 7px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#1a1a1a}
+.tbl-wrap{overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+thead th{background:#f9fafb;font-weight:600;font-size:10px;color:#6b7280;text-align:left;padding:7px 9px;border-bottom:1px solid #e5e7eb;cursor:pointer;white-space:nowrap;user-select:none;position:relative}
+thead th:hover{color:#111}
+thead th .tip{display:none;position:absolute;top:100%;left:0;z-index:20;background:#fff;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:11px;font-weight:400;color:#555;white-space:normal;min-width:220px;line-height:1.5}
+thead th:hover .tip{display:block}
+tbody tr{border-bottom:1px solid #f3f4f6}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#fafafa}
+td{padding:7px 9px;color:#1a1a1a;vertical-align:top}
+.name{font-weight:600;font-size:11px}
+.sub{font-size:10px;color:#888;margin-top:1px}
+.badge{display:inline-block;font-size:9px;font-weight:600;padding:2px 5px;border-radius:4px;white-space:nowrap}
+.b-crit{background:#fee2e2;color:#991b1b}
+.b-sev{background:#fef3c7;color:#92400e}
+.b-mod{background:#dcfce7;color:#166534}
+.b-low{background:#dbeafe;color:#1e40af}
+.bar-wrap{width:100%;background:#f3f4f6;border-radius:3px;height:5px;margin-top:3px}
+.bar{height:5px;border-radius:3px}
+.pools{font-size:9px;color:#888;margin-top:2px}
+.sort-arr{margin-left:2px;opacity:0.35;font-size:9px}
+.sort-arr.active{opacity:1}
+.footer{font-size:10px;color:#888;margin-top:6px}
+.scada-note{font-size:10px;color:#888;border-left:2px solid #ddd;padding:5px 9px;margin-top:10px;line-height:1.5}
+.credit{font-size:10px;color:#aaa;margin-top:10px;text-align:right}
+.credit a{color:#2563eb;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h2>Planetary Aquifer Registry</h2>
+  <p>Condition, deficit, salinity, and monitoring status — sortable by any field. Hover column headers for definitions.</p>
+</div>
+
+<div class="callout">
+  <strong>Understanding the deficit column:</strong> Volume is measured in km³/yr — cubic kilometers per year. <strong>1 km³ = 400,000 Olympic swimming pools = a city of one million people supplied for ~3 years.</strong> The Ogallala loses 21 km³ annually — 8.4 million pools, every year, gone. Each cell shows pools/yr beneath the km³ figure.
+</div>
+
+<div class="controls">
+  <select id="filterRegion">
+    <option value="">All regions</option>
+    <option>North America</option>
+    <option>Middle East</option>
+    <option>Asia</option>
+    <option>South America</option>
+    <option>Africa</option>
+    <option>Europe</option>
+  </select>
+  <select id="filterStatus">
+    <option value="">All condition levels</option>
+    <option>Critical</option>
+    <option>Severe</option>
+    <option>Moderate</option>
+    <option>Low</option>
+  </select>
+  <select id="filterSalinity">
+    <option value="">All salinity status</option>
+    <option>None</option>
+    <option>Marginal</option>
+    <option>Active</option>
+    <option>Severe</option>
+  </select>
+  <input id="search" placeholder="Search aquifer or nation..." style="min-width:150px">
+</div>
+
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+  <th style="width:150px" onclick="sort('name')">Aquifer <span class="sort-arr" id="arr-name">↕</span></th>
+  <th style="width:80px" onclick="sort('region')">Region <span class="sort-arr" id="arr-region">↕</span></th>
+  <th style="width:80px" onclick="sort('remaining')">% remaining <span class="sort-arr" id="arr-remaining">↕</span></th>
+  <th style="width:105px" onclick="sort('deficit')">
+    Deficit/yr
+    <span class="sort-arr" id="arr-deficit">↕</span>
+    <span class="tip">Annual net loss in km³/yr (cubic kilometers per year). 1 km³ = 400,000 Olympic pools = 1 million people supplied for ~3 years. Each cell also shows the equivalent in Olympic pools per year.</span>
+  </th>
+  <th style="width:75px" onclick="sort('trend')">Trend <span class="sort-arr" id="arr-trend">↕</span></th>
+  <th style="width:72px" onclick="sort('collapsed')">% collapsed <span class="sort-arr" id="arr-collapsed">↕</span></th>
+  <th style="width:70px" onclick="sort('salinity')">Salinity <span class="sort-arr" id="arr-salinity">↕</span></th>
+  <th style="width:65px" onclick="sort('years')">Yrs to critical <span class="sort-arr" id="arr-years">↕</span></th>
+  <th style="width:75px" onclick="sort('monitoring')">Monitoring <span class="sort-arr" id="arr-monitoring">↕</span></th>
+  <th style="width:68px" onclick="sort('condV')">Condition <span class="sort-arr" id="arr-condV">↕</span></th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+<div class="footer" id="footer"></div>
+
+<div class="scada-note">
+  <strong>Monitoring note:</strong> Monitoring fields are placeholders pending SCADA doctrine integration (Appendix E: The Cyber-SCADA Doctrine). Continuous ratings will be replaced by live telemetry classifications once standards are established. Data is preliminary and directional.
+</div>
+
+<div class="credit">
+  <a href="https://owencorpening.substack.com" target="_blank">Owen's Applied Thinking</a> — Global Water Engineering Surge
+</div>
+
+<script>
+const data=[
+  {name:"Ogallala (High Plains)",nations:"USA (8 states)",region:"North America",remaining:55,deficit:21,trend:"Accelerating",collapsed:8,salinity:"Marginal",salinityV:1,years:38,monitoring:"Sparse",monV:1,condition:"Severe",condV:2},
+  {name:"Arabian Aquifer System",nations:"Saudi Arabia, Yemen, Oman",region:"Middle East",remaining:28,deficit:18,trend:"Accelerating",collapsed:14,salinity:"Active",salinityV:2,years:18,monitoring:"Sparse",monV:1,condition:"Critical",condV:3},
+  {name:"Indus Basin",nations:"India, Pakistan",region:"Asia",remaining:42,deficit:27,trend:"Accelerating",collapsed:6,salinity:"Marginal",salinityV:1,years:24,monitoring:"Sparse",monV:1,condition:"Critical",condV:3},
+  {name:"North China Plain",nations:"China",region:"Asia",remaining:38,deficit:22,trend:"Accelerating",collapsed:11,salinity:"Active",salinityV:2,years:20,monitoring:"Moderate",monV:2,condition:"Critical",condV:3},
+  {name:"Mexican High Plateau",nations:"Mexico",region:"North America",remaining:47,deficit:8,trend:"Accelerating",collapsed:5,salinity:"None",salinityV:0,years:32,monitoring:"None",monV:0,condition:"Severe",condV:2},
+  {name:"Guaraní Aquifer",nations:"Brazil, Argentina, Uruguay, Paraguay",region:"South America",remaining:82,deficit:3,trend:"Stable",collapsed:1,salinity:"None",salinityV:0,years:180,monitoring:"Moderate",monV:2,condition:"Low",condV:0},
+  {name:"Nubian Sandstone",nations:"Egypt, Libya, Sudan, Chad",region:"Africa",remaining:34,deficit:4,trend:"Stable",collapsed:3,salinity:"Marginal",salinityV:1,years:60,monitoring:"None",monV:0,condition:"Severe",condV:2},
+  {name:"Western Mexico / Baja",nations:"Mexico",region:"North America",remaining:31,deficit:2,trend:"Accelerating",collapsed:4,salinity:"Severe",salinityV:3,years:22,monitoring:"None",monV:0,condition:"Critical",condV:3},
+  {name:"Atacama / Andean Foothills",nations:"Chile, Peru, Argentina",region:"South America",remaining:44,deficit:5,trend:"Accelerating",collapsed:2,salinity:"None",salinityV:0,years:28,monitoring:"None",monV:0,condition:"Severe",condV:2},
+  {name:"Central Valley (CA)",nations:"USA",region:"North America",remaining:49,deficit:6,trend:"Decelerating",collapsed:12,salinity:"Marginal",salinityV:1,years:45,monitoring:"Continuous",monV:3,condition:"Moderate",condV:1},
+  {name:"Edwards Aquifer",nations:"USA (Texas)",region:"North America",remaining:61,deficit:1,trend:"Stable",collapsed:0,salinity:"None",salinityV:0,years:90,monitoring:"Continuous",monV:3,condition:"Moderate",condV:1},
+  {name:"Po Valley",nations:"Italy",region:"Europe",remaining:58,deficit:2,trend:"Stable",collapsed:2,salinity:"Active",salinityV:2,years:70,monitoring:"Moderate",monV:2,condition:"Moderate",condV:1},
+  {name:"Upper Ganges",nations:"India",region:"Asia",remaining:33,deficit:31,trend:"Accelerating",collapsed:7,salinity:"None",salinityV:0,years:16,monitoring:"Sparse",monV:1,condition:"Critical",condV:3},
+  {name:"Sana'a Basin",nations:"Yemen",region:"Middle East",remaining:12,deficit:0.5,trend:"Accelerating",collapsed:19,salinity:"Severe",salinityV:3,years:8,monitoring:"None",monV:0,condition:"Critical",condV:3},
+];
+
+const condClass={Critical:"b-crit",Severe:"b-sev",Moderate:"b-mod",Low:"b-low"};
+const barColor={Critical:"#dc2626",Severe:"#d97706",Moderate:"#16a34a",Low:"#2563eb"};
+const trendIcon={Accelerating:"↑",Stable:"→",Decelerating:"↓"};
+const monClass={None:"b-crit",Sparse:"b-sev",Moderate:"b-mod",Continuous:"b-low"};
+const salClass={None:"b-low",Marginal:"b-mod",Active:"b-sev",Severe:"b-crit"};
+
+let sortCol="condV",sortDir=-1;
+
+function sort(col){
+  if(sortCol===col){sortDir*=-1}else{sortCol=col;sortDir=-1}
+  document.querySelectorAll(".sort-arr").forEach(el=>{el.classList.remove("active");el.textContent="↕"});
+  const el=document.getElementById("arr-"+col);
+  if(el){el.classList.add("active");el.textContent=sortDir===-1?"↓":"↑"}
+  render();
+}
+
+function pct(v,color){
+  return `<div class="bar-wrap"><div class="bar" style="width:${Math.min(v,100)}%;background:${color}"></div></div><span style="font-size:10px;color:#888">${v}%</span>`;
+}
+
+function pools(km3){
+  const p=Math.round(km3*400000);
+  if(p>=1000000)return (p/1000000).toFixed(1)+"M pools/yr";
+  if(p>=1000)return Math.round(p/1000)+"K pools/yr";
+  return p+" pools/yr";
+}
+
+function render(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const reg=document.getElementById("filterRegion").value;
+  const sta=document.getElementById("filterStatus").value;
+  const sal=document.getElementById("filterSalinity").value;
+  const filtered=data.filter(r=>{
+    if(reg&&r.region!==reg)return false;
+    if(sta&&r.condition!==sta)return false;
+    if(sal&&r.salinity!==sal)return false;
+    if(q&&!r.name.toLowerCase().includes(q)&&!r.nations.toLowerCase().includes(q))return false;
+    return true;
+  });
+  filtered.sort((a,b)=>{
+    let av=a[sortCol],bv=b[sortCol];
+    if(typeof av==="string")return sortDir*av.localeCompare(bv);
+    return sortDir*(av-bv);
+  });
+  document.getElementById("tbody").innerHTML=filtered.map(r=>`
+    <tr>
+      <td><div class="name">${r.name}</div><div class="sub">${r.nations}</div></td>
+      <td style="color:#888;font-size:10px">${r.region}</td>
+      <td>${pct(r.remaining,barColor[r.condition])}</td>
+      <td>
+        <span style="font-weight:600">${r.deficit}</span><span style="font-size:9px;color:#888"> km³/yr</span>
+        <div class="pools">${pools(r.deficit)}</div>
+      </td>
+      <td style="font-size:11px">${trendIcon[r.trend]} ${r.trend}</td>
+      <td>${r.collapsed>0?pct(r.collapsed,"#dc2626"):'<span style="font-size:10px;color:#aaa">none</span>'}</td>
+      <td><span class="badge ${salClass[r.salinity]}">${r.salinity}</span></td>
+      <td style="font-weight:600;font-size:12px">${r.years}<span style="font-size:9px;color:#888;font-weight:400"> yr</span></td>
+      <td><span class="badge ${monClass[r.monitoring]}">${r.monitoring}</span></td>
+      <td><span class="badge ${condClass[r.condition]}">${r.condition}</span></td>
+    </tr>
+  `).join("");
+  document.getElementById("footer").textContent=`Showing ${filtered.length} of ${data.length} aquifer systems. Data preliminary — pending SCADA integration.`;
+}
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("filterRegion").addEventListener("change",render);
+document.getElementById("filterStatus").addEventListener("change",render);
+document.getElementById("filterSalinity").addEventListener("change",render);
+sort("condV");
+</script>
+</body>
+</html>
