@@ -38,6 +38,15 @@ td{padding:7px 9px;color:#1a1a1a;vertical-align:top}
 .sort-arr.active{opacity:1}
 .footer{font-size:10px;color:#888;margin-top:6px}
 .scada-note{font-size:10px;color:#888;border-left:2px solid #ddd;padding:5px 9px;margin-top:10px;line-height:1.5}
+.unsrc{display:block;font-size:9px;font-style:italic;color:#92400e;margin-top:2px;line-height:1.25}
+.src-ok{display:block;font-size:9px;margin-top:2px}
+.src-ok a,.sources a,.callout a{color:#2563eb}
+.math{font-size:11px;color:#555;margin-top:6px}
+.sources{font-size:12px;color:#444;line-height:1.55;margin-top:16px}
+.sources h3{font-size:14px;color:#1a1a1a;margin-bottom:4px}
+.sources p{margin-bottom:8px}
+.sources li{margin:0 0 7px 18px}
+.updated{font-size:11px;color:#666;margin-top:4px}
 .credit{font-size:10px;color:#aaa;margin-top:10px;text-align:right}
 .credit a{color:#2563eb;text-decoration:none}
 </style>
@@ -47,10 +56,12 @@ td{padding:7px 9px;color:#1a1a1a;vertical-align:top}
 <div class="hdr">
   <h2>Planetary Aquifer Registry</h2>
   <p>Condition, deficit, salinity, and monitoring status — sortable by any field. Hover column headers for definitions.</p>
+  <p class="updated">Last updated: <time datetime="2026-12-30">December 30, 2026</time> · <a href="#sources">Sources</a></p>
 </div>
 
 <div class="callout">
-  <strong>Understanding the deficit column:</strong> Volume is measured in km³/yr — cubic kilometers per year. <strong>1 km³ = 400,000 Olympic swimming pools = a city of one million people supplied for ~3 years.</strong> The Ogallala loses 21 km³ annually — 8.4 million pools, every year, gone. Each cell shows pools/yr beneath the km³ figure.
+  <strong>Understanding the deficit column:</strong> Volume is measured in km³/yr — cubic kilometers per year. <strong>1 km³ = 400,000 Olympic swimming pools. It supplies one million people for about 3 years if you count all water use (farms, industry and homes), or about 18 years of household use alone.</strong><sup><a href="#math">*</a></sup> The U.S. Geological Survey put the Ogallala's loss at about 10.2 km³ a year for 2001–2008: about 4.1 million pools, every year. (This table's 21 km³ is higher, and unsourced.) Each cell shows pools/yr beneath the km³ figure.
+  <div class="math" id="math">* 1 km³ is 1 trillion liters, or 1 million liters for each of a million people. <strong>All uses:</strong> 1,000,000 L ÷ 3 years ≈ 910 L per person per day. That is below the 2022 world average of about 1,320 L (3,853 km³ for 7.99 billion people, <a href="https://data.worldbank.org/indicator/ER.H2O.FWTL.K3" target="_blank" rel="noopener">World Bank</a>), at which 1 km³ would last about 2 years. <strong>Homes only:</strong> 1,000,000 L ÷ 150 L per person per day ≈ 6,667 days ≈ 18 years.</div>
 </div>
 
 <div class="controls">
@@ -90,7 +101,7 @@ td{padding:7px 9px;color:#1a1a1a;vertical-align:top}
   <th style="width:105px" onclick="sort('deficit')">
     Deficit/yr
     <span class="sort-arr" id="arr-deficit">↕</span>
-    <span class="tip">Annual net loss in km³/yr (cubic kilometers per year). 1 km³ = 400,000 Olympic pools = 1 million people supplied for ~3 years. Each cell also shows the equivalent in Olympic pools per year.</span>
+    <span class="tip">Annual net loss in km³/yr (cubic kilometers per year). 1 km³ = 400,000 Olympic pools. It supplies 1 million people for about 3 years counting all water use (farms, industry and homes), or about 18 years of household use alone at 150 L per person per day. Each cell also shows the equivalent in Olympic pools per year.</span>
   </th>
   <th style="width:75px" onclick="sort('trend')">Trend <span class="sort-arr" id="arr-trend">↕</span></th>
   <th style="width:72px" onclick="sort('collapsed')">% collapsed <span class="sort-arr" id="arr-collapsed">↕</span></th>
@@ -107,29 +118,50 @@ td{padding:7px 9px;color:#1a1a1a;vertical-align:top}
 <div class="footer" id="footer"></div>
 
 <div class="scada-note">
-  <strong>Monitoring note:</strong> Monitoring fields are placeholders pending SCADA doctrine integration (Appendix E: The Cyber-SCADA Doctrine). Continuous ratings will be replaced by live telemetry classifications once standards are established. Data is preliminary and directional.
+  <strong>Monitoring data is not yet included.</strong> The ratings in the Monitoring column are placeholders, not measurements.
+</div>
+
+<div class="sources" id="sources">
+  <h3>Sources</h3>
+  <p>Only one figure in the table, the Nubian Sandstone deficit, matches a published source. Every other percentage, deficit and year count is marked “unsourced estimate”. The trend, salinity and condition ratings are the author’s judgment, also unsourced. Below is what published sources say about each aquifer. Many are well below the table’s deficits.</p>
+  <ul>
+    <li id="src-ogallala"><strong>Ogallala (High Plains).</strong> USGS: about 10.2 km³/yr lost in 2001–2008 (<a href="https://pubs.usgs.gov/sir/2013/5079/SIR2013-5079.pdf" target="_blank" rel="noopener">Konikow, 2013</a>). Other studies since 2000 range from a slight gain to 11.8 (<a href="https://books.gw-project.org/large-aquifer-systems-around-the-world/chapter/dynamics-of-groundwater-storage/" target="_blank" rel="noopener">Groundwater Project, Table 8</a>). In 2019 it held about 2.91 billion acre-feet of recoverable water, 286.4 million less than before large-scale pumping, so roughly 91% remained (<a href="https://pubs.usgs.gov/sir/2023/5143/sir20235143.pdf" target="_blank" rel="noopener">McGuire and Strauch, 2024</a>). The table says 21 km³/yr and 55%.</li>
+    <li id="src-arabian"><strong>Arabian Aquifer System.</strong> 4.9 to 13.6 km³/yr since 2000, depending on the study (<a href="https://books.gw-project.org/large-aquifer-systems-around-the-world/chapter/dynamics-of-groundwater-storage/" target="_blank" rel="noopener">Groundwater Project, Table 8</a>). For Saudi Arabia alone, 13.0 km³/yr in 2006–2016 (<a href="https://www.frontiersin.org/articles/10.3389/feart.2022.873352/full" target="_blank" rel="noopener"><i>Frontiers in Earth Science</i>, 2022</a>). The table says 18.</li>
+    <li id="src-indus"><strong>Indus Basin.</strong> 0.64 to 1.6 km³/yr since 2003 (<a href="https://books.gw-project.org/large-aquifer-systems-around-the-world/chapter/dynamics-of-groundwater-storage/" target="_blank" rel="noopener">Groundwater Project, Table 8</a>). For the Indus, Ganges and Brahmaputra basins together, 8.0 ± 3.0 km³/yr in 2000–2012 (<a href="https://nora.nerc.ac.uk/id/eprint/514584" target="_blank" rel="noopener">MacDonald and others, 2016</a>). The table says 27.</li>
+    <li id="src-ncp"><strong>North China Plain.</strong> 2.4 to 5.0 km³/yr since 2000 (<a href="https://books.gw-project.org/large-aquifer-systems-around-the-world/chapter/dynamics-of-groundwater-storage/" target="_blank" rel="noopener">Groundwater Project, Table 8</a>); a satellite study found 9.1 to 10.0 in 2003–2009 (<a href="https://hess.copernicus.org/articles/21/2905/2017/" target="_blank" rel="noopener">Wang and others, 2017</a>). The same book gives 22 km³/yr as the total <em>pumped</em> from its Hai Plain part (<a href="https://books.gw-project.org/large-aquifer-systems-around-the-world/chapter/groundwater-recharge/" target="_blank" rel="noopener">Table 7</a>). The table says 22 as a net loss.</li>
+    <li id="src-mexhigh"><strong>Mexican High Plateau.</strong> No study found for this area as a whole. The government’s 2023 list of the country’s 653 aquifers shows deficits adding up to about 9.3 km³/yr nationwide (our sum; <a href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5708074" target="_blank" rel="noopener">Conagua, <i>Diario Oficial</i>, 2023</a>). Those are water-rights balances, not measured losses. The table says 8 for the plateau alone.</li>
+    <li id="src-guarani"><strong>Guaraní Aquifer.</strong> Recharge and discharge are “basically in balance”, and about 1.04 km³/yr is pumped, out of some 30,000 km³ stored (<a href="https://documents1.worldbank.org/curated/en/921281468054545757/pdf/ICR11980P068121IC0disclosed08112191.pdf" target="_blank" rel="noopener">World Bank completion report</a>). The table says a net loss of 3 km³/yr and 82% remaining.</li>
+    <li id="src-nubian"><strong>Nubian Sandstone.</strong> <strong>Deficit confirmed:</strong> 4.4 km³/yr in 2002–2016, which rounds to the table’s 4. Other studies give 0.69 to 6.4 (<a href="https://books.gw-project.org/large-aquifer-systems-around-the-world/chapter/dynamics-of-groundwater-storage/" target="_blank" rel="noopener">Groundwater Project, Table 8</a>). The 34% remaining is not confirmed: about 457,000 km³ of fresh water is in store (<a href="https://books.gw-project.org/large-aquifer-systems-around-the-world/chapter/recoverable-volumes-of-stored-groundwater-groundwater-reserves/" target="_blank" rel="noopener">Table 6</a>).</li>
+    <li id="src-baja"><strong>Western Mexico / Baja.</strong> The 2023 deficits of the aquifers in Baja California and Baja California Sur add up to about 0.7 km³/yr (our sum; <a href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5708074" target="_blank" rel="noopener">Conagua, <i>Diario Oficial</i>, 2023</a>). They are water-rights balances, not measured losses. The table says 2 for a wider area it doesn’t define.</li>
+    <li id="src-atacama"><strong>Atacama / Andean Foothills.</strong> No total found for the region. In Chile’s Copiapó aquifer, pumping exceeds recharge and storage has fallen since the 1980s (<a href="https://www.mdpi.com/2073-4441/15/24/4257" target="_blank" rel="noopener"><i>Water</i>, 2023</a>). The table says 5 km³/yr.</li>
+    <li id="src-cv"><strong>Central Valley (CA).</strong> 2.41 km³/yr in 2003–2021, and 8.58 in the 2019–2021 drought (<a href="https://ntrs.nasa.gov/citations/20220019268" target="_blank" rel="noopener">Liu and others, 2022</a>); other averages since 2000 are 0.46 to 3.9 (<a href="https://books.gw-project.org/large-aquifer-systems-around-the-world/chapter/dynamics-of-groundwater-storage/" target="_blank" rel="noopener">Groundwater Project, Table 8</a>). Storage was put at 860 km³, against 1,000 km³ in the 1860s, or about 86% (<a href="https://books.gw-project.org/large-aquifer-systems-around-the-world/chapter/recoverable-volumes-of-stored-groundwater-groundwater-reserves/" target="_blank" rel="noopener">Table 6</a>). The table says 6 km³/yr and 49%.</li>
+    <li id="src-edwards"><strong>Edwards Aquifer.</strong> No long-term net loss found. Levels fall fast in dry spells and “rebound quickly with adequate rainfall” (<a href="https://www.twdb.texas.gov/groundwater/aquifer/majors/edwards-bfz.asp" target="_blank" rel="noopener">Texas Water Development Board</a>). Recharge averaged 709,000 acre-feet, about 0.9 km³, a year in 1934–2018 (<a href="https://www.edwardsaquifer.org/hydrologic_data_post/2018-recharge-report/" target="_blank" rel="noopener">Edwards Aquifer Authority</a>). The table’s loss of 1 km³/yr would be more than that.</li>
+    <li id="src-po"><strong>Po Valley.</strong> No long-term yearly rate found. In the September 2022 drought, storage was about 21.4 km³ below its 2004–2009 level (<a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-4113/" target="_blank" rel="noopener">EGUsphere, 2026, a preprint</a>). The table says 2 km³/yr.</li>
+    <li id="src-ganges"><strong>Upper Ganges.</strong> 10.0 to 11.7 km³/yr for the whole Ganges-Brahmaputra basin since 2002 (<a href="https://books.gw-project.org/large-aquifer-systems-around-the-world/chapter/dynamics-of-groundwater-storage/" target="_blank" rel="noopener">Groundwater Project, Table 8</a>); 8.0 ± 3.0 for the Indus, Ganges and Brahmaputra together in 2000–2012 (<a href="https://nora.nerc.ac.uk/id/eprint/514584" target="_blank" rel="noopener">MacDonald and others, 2016</a>). The table says 31 for the upper Ganges alone.</li>
+    <li id="src-sanaa"><strong>Sana’a Basin.</strong> About 0.33 km³ pumped and 0.08 km³ recharged in 2020, a gap of about 0.25 km³ (<a href="https://www.mdpi.com/2073-4441/14/7/1039" target="_blank" rel="noopener"><i>Water</i>, 2022</a>). The table says 0.5.</li>
+  </ul>
 </div>
 
 <div class="credit">
-  <a href="https://owencorpening.substack.com" target="_blank">Owen's Applied Thinking</a> — Global Water Engineering Surge
+  <a href="https://owensappliedthinking.com" target="_blank" rel="noopener">Owen's Applied Thinking</a> — Global Water Engineering Surge
 </div>
 
 <script>
 const data=[
-  {name:"Ogallala (High Plains)",nations:"USA (8 states)",region:"North America",remaining:55,deficit:21,trend:"Accelerating",collapsed:8,salinity:"Marginal",salinityV:1,years:38,monitoring:"Sparse",monV:1,condition:"Severe",condV:2},
-  {name:"Arabian Aquifer System",nations:"Saudi Arabia, Yemen, Oman",region:"Middle East",remaining:28,deficit:18,trend:"Accelerating",collapsed:14,salinity:"Active",salinityV:2,years:18,monitoring:"Sparse",monV:1,condition:"Critical",condV:3},
-  {name:"Indus Basin",nations:"India, Pakistan",region:"Asia",remaining:42,deficit:27,trend:"Accelerating",collapsed:6,salinity:"Marginal",salinityV:1,years:24,monitoring:"Sparse",monV:1,condition:"Critical",condV:3},
-  {name:"North China Plain",nations:"China",region:"Asia",remaining:38,deficit:22,trend:"Accelerating",collapsed:11,salinity:"Active",salinityV:2,years:20,monitoring:"Moderate",monV:2,condition:"Critical",condV:3},
-  {name:"Mexican High Plateau",nations:"Mexico",region:"North America",remaining:47,deficit:8,trend:"Accelerating",collapsed:5,salinity:"None",salinityV:0,years:32,monitoring:"None",monV:0,condition:"Severe",condV:2},
-  {name:"Guaraní Aquifer",nations:"Brazil, Argentina, Uruguay, Paraguay",region:"South America",remaining:82,deficit:3,trend:"Stable",collapsed:1,salinity:"None",salinityV:0,years:180,monitoring:"Moderate",monV:2,condition:"Low",condV:0},
-  {name:"Nubian Sandstone",nations:"Egypt, Libya, Sudan, Chad",region:"Africa",remaining:34,deficit:4,trend:"Stable",collapsed:3,salinity:"Marginal",salinityV:1,years:60,monitoring:"None",monV:0,condition:"Severe",condV:2},
-  {name:"Western Mexico / Baja",nations:"Mexico",region:"North America",remaining:31,deficit:2,trend:"Accelerating",collapsed:4,salinity:"Severe",salinityV:3,years:22,monitoring:"None",monV:0,condition:"Critical",condV:3},
-  {name:"Atacama / Andean Foothills",nations:"Chile, Peru, Argentina",region:"South America",remaining:44,deficit:5,trend:"Accelerating",collapsed:2,salinity:"None",salinityV:0,years:28,monitoring:"None",monV:0,condition:"Severe",condV:2},
-  {name:"Central Valley (CA)",nations:"USA",region:"North America",remaining:49,deficit:6,trend:"Decelerating",collapsed:12,salinity:"Marginal",salinityV:1,years:45,monitoring:"Continuous",monV:3,condition:"Moderate",condV:1},
-  {name:"Edwards Aquifer",nations:"USA (Texas)",region:"North America",remaining:61,deficit:1,trend:"Stable",collapsed:0,salinity:"None",salinityV:0,years:90,monitoring:"Continuous",monV:3,condition:"Moderate",condV:1},
-  {name:"Po Valley",nations:"Italy",region:"Europe",remaining:58,deficit:2,trend:"Stable",collapsed:2,salinity:"Active",salinityV:2,years:70,monitoring:"Moderate",monV:2,condition:"Moderate",condV:1},
-  {name:"Upper Ganges",nations:"India",region:"Asia",remaining:33,deficit:31,trend:"Accelerating",collapsed:7,salinity:"None",salinityV:0,years:16,monitoring:"Sparse",monV:1,condition:"Critical",condV:3},
-  {name:"Sana'a Basin",nations:"Yemen",region:"Middle East",remaining:12,deficit:0.5,trend:"Accelerating",collapsed:19,salinity:"Severe",salinityV:3,years:8,monitoring:"None",monV:0,condition:"Critical",condV:3},
+  {name:"Ogallala (High Plains)",src:"src-ogallala",nations:"USA (8 states)",region:"North America",remaining:55,deficit:21,trend:"Accelerating",collapsed:8,salinity:"Marginal",salinityV:1,years:38,monitoring:"Sparse",monV:1,condition:"Severe",condV:2},
+  {name:"Arabian Aquifer System",src:"src-arabian",nations:"Saudi Arabia, Yemen, Oman",region:"Middle East",remaining:28,deficit:18,trend:"Accelerating",collapsed:14,salinity:"Active",salinityV:2,years:18,monitoring:"Sparse",monV:1,condition:"Critical",condV:3},
+  {name:"Indus Basin",src:"src-indus",nations:"India, Pakistan",region:"Asia",remaining:42,deficit:27,trend:"Accelerating",collapsed:6,salinity:"Marginal",salinityV:1,years:24,monitoring:"Sparse",monV:1,condition:"Critical",condV:3},
+  {name:"North China Plain",src:"src-ncp",nations:"China",region:"Asia",remaining:38,deficit:22,trend:"Accelerating",collapsed:11,salinity:"Active",salinityV:2,years:20,monitoring:"Moderate",monV:2,condition:"Critical",condV:3},
+  {name:"Mexican High Plateau",src:"src-mexhigh",nations:"Mexico",region:"North America",remaining:47,deficit:8,trend:"Accelerating",collapsed:5,salinity:"None",salinityV:0,years:32,monitoring:"None",monV:0,condition:"Severe",condV:2},
+  {name:"Guaraní Aquifer",src:"src-guarani",nations:"Brazil, Argentina, Uruguay, Paraguay",region:"South America",remaining:82,deficit:3,trend:"Stable",collapsed:1,salinity:"None",salinityV:0,years:180,monitoring:"Moderate",monV:2,condition:"Low",condV:0},
+  {name:"Nubian Sandstone",src:"src-nubian",confirmed:["deficit"],nations:"Egypt, Libya, Sudan, Chad",region:"Africa",remaining:34,deficit:4,trend:"Stable",collapsed:3,salinity:"Marginal",salinityV:1,years:60,monitoring:"None",monV:0,condition:"Severe",condV:2},
+  {name:"Western Mexico / Baja",src:"src-baja",nations:"Mexico",region:"North America",remaining:31,deficit:2,trend:"Accelerating",collapsed:4,salinity:"Severe",salinityV:3,years:22,monitoring:"None",monV:0,condition:"Critical",condV:3},
+  {name:"Atacama / Andean Foothills",src:"src-atacama",nations:"Chile, Peru, Argentina",region:"South America",remaining:44,deficit:5,trend:"Accelerating",collapsed:2,salinity:"None",salinityV:0,years:28,monitoring:"None",monV:0,condition:"Severe",condV:2},
+  {name:"Central Valley (CA)",src:"src-cv",nations:"USA",region:"North America",remaining:49,deficit:6,trend:"Decelerating",collapsed:12,salinity:"Marginal",salinityV:1,years:45,monitoring:"Continuous",monV:3,condition:"Moderate",condV:1},
+  {name:"Edwards Aquifer",src:"src-edwards",nations:"USA (Texas)",region:"North America",remaining:61,deficit:1,trend:"Stable",collapsed:0,salinity:"None",salinityV:0,years:90,monitoring:"Continuous",monV:3,condition:"Moderate",condV:1},
+  {name:"Po Valley",src:"src-po",nations:"Italy",region:"Europe",remaining:58,deficit:2,trend:"Stable",collapsed:2,salinity:"Active",salinityV:2,years:70,monitoring:"Moderate",monV:2,condition:"Moderate",condV:1},
+  {name:"Upper Ganges",src:"src-ganges",nations:"India",region:"Asia",remaining:33,deficit:31,trend:"Accelerating",collapsed:7,salinity:"None",salinityV:0,years:16,monitoring:"Sparse",monV:1,condition:"Critical",condV:3},
+  {name:"Sana'a Basin",src:"src-sanaa",nations:"Yemen",region:"Middle East",remaining:12,deficit:0.5,trend:"Accelerating",collapsed:19,salinity:"Severe",salinityV:3,years:8,monitoring:"None",monV:0,condition:"Critical",condV:3},
 ];
 
 const condClass={Critical:"b-crit",Severe:"b-sev",Moderate:"b-mod",Low:"b-low"};
@@ -137,6 +169,9 @@ const barColor={Critical:"#dc2626",Severe:"#d97706",Moderate:"#16a34a",Low:"#256
 const trendIcon={Accelerating:"↑",Stable:"→",Decelerating:"↓"};
 const monClass={None:"b-crit",Sparse:"b-sev",Moderate:"b-mod",Continuous:"b-low"};
 const salClass={None:"b-low",Marginal:"b-mod",Active:"b-sev",Severe:"b-crit"};
+
+// Ratings sort by severity, not by the alphabet.
+const sortKey={salinity:"salinityV",monitoring:"monV"};
 
 let sortCol="condV",sortDir=-1;
 
@@ -150,6 +185,10 @@ function sort(col){
 
 function pct(v,color){
   return `<div class="bar-wrap"><div class="bar" style="width:${Math.min(v,100)}%;background:${color}"></div></div><span style="font-size:10px;color:#888">${v}%</span>`;
+}
+
+function origin(r,field){
+  return (r.confirmed||[]).includes(field)?`<span class="src-ok"><a href="#${r.src}">sourced</a></span>`:'<span class="unsrc">unsourced estimate</span>';
 }
 
 function pools(km3){
@@ -172,28 +211,29 @@ function render(){
     return true;
   });
   filtered.sort((a,b)=>{
-    let av=a[sortCol],bv=b[sortCol];
+    const key=sortKey[sortCol]||sortCol;
+    let av=a[key],bv=b[key];
     if(typeof av==="string")return sortDir*av.localeCompare(bv);
     return sortDir*(av-bv);
   });
   document.getElementById("tbody").innerHTML=filtered.map(r=>`
     <tr>
-      <td><div class="name">${r.name}</div><div class="sub">${r.nations}</div></td>
+      <td><div class="name">${r.name}</div><div class="sub">${r.nations}</div><div class="sub"><a href="#${r.src}" style="color:#2563eb">source notes</a></div></td>
       <td style="color:#888;font-size:10px">${r.region}</td>
-      <td>${pct(r.remaining,barColor[r.condition])}</td>
+      <td>${pct(r.remaining,barColor[r.condition])}${origin(r,"remaining")}</td>
       <td>
         <span style="font-weight:600">${r.deficit}</span><span style="font-size:9px;color:#888"> km³/yr</span>
-        <div class="pools">${pools(r.deficit)}</div>
+        <div class="pools">${pools(r.deficit)}</div>${origin(r,"deficit")}
       </td>
       <td style="font-size:11px">${trendIcon[r.trend]} ${r.trend}</td>
-      <td>${r.collapsed>0?pct(r.collapsed,"#dc2626"):'<span style="font-size:10px;color:#aaa">none</span>'}</td>
+      <td>${r.collapsed>0?pct(r.collapsed,"#dc2626"):'<span style="font-size:10px;color:#888">none</span>'}${origin(r,"collapsed")}</td>
       <td><span class="badge ${salClass[r.salinity]}">${r.salinity}</span></td>
-      <td style="font-weight:600;font-size:12px">${r.years}<span style="font-size:9px;color:#888;font-weight:400"> yr</span></td>
+      <td style="font-weight:600;font-size:12px">${r.years}<span style="font-size:9px;color:#888;font-weight:400"> yr</span>${origin(r,"years")}</td>
       <td><span class="badge ${monClass[r.monitoring]}">${r.monitoring}</span></td>
       <td><span class="badge ${condClass[r.condition]}">${r.condition}</span></td>
     </tr>
   `).join("");
-  document.getElementById("footer").textContent=`Showing ${filtered.length} of ${data.length} aquifer systems. Data preliminary — pending SCADA integration.`;
+  document.getElementById("footer").textContent=`Showing ${filtered.length} of ${data.length} aquifer systems. Data preliminary. Monitoring data not yet included.`;
 }
 
 document.getElementById("search").addEventListener("input",render);
